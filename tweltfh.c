@@ -1,76 +1,60 @@
 #include <stdio.h>
-#include <stdlib.h>
 
-#define NAME_LEN 100
-
-typedef struct {
+struct Product {
     int id;
-    char name[NAME_LEN];
+    char name[100];
     int quantity;
     float price;
-} Product;
+};
 
-static void print_product(const Product *p) {
-    printf("  ID       : %d\n", p->id);
-    printf("  Name     : %s\n", p->name);
-    printf("  Quantity : %d\n", p->quantity);
-    printf("  Price    : %.2f\n", p->price);
-}
-
-int main(void) {
+int main() {
     int n;
-
     printf("Enter number of products: ");
-    if (scanf("%d", &n) != 1 || n <= 0) {
-        fprintf(stderr, "Invalid number of products.\n");
-        return 1;
-    }
+    scanf("%d", &n);
 
-    Product *items = malloc((size_t)n * sizeof(Product));
-    if (items == NULL) {
-        fprintf(stderr, "Memory allocation failed.\n");
-        return 1;
-    }
+    struct Product items[100];
 
     for (int i = 0; i < n; i++) {
-        printf("\n--- Product %d ---\n", i + 1);
-        printf("Enter Product ID: ");
+        printf("\nProduct %d\n", i + 1);
+
+        printf("ID: ");
         scanf("%d", &items[i].id);
 
-        printf("Enter Product Name: ");
-        scanf(" %99[^\n]", items[i].name);
+        printf("Name: ");
+        scanf(" %[^\n]", items[i].name);
 
-        printf("Enter Quantity: ");
+        printf("Quantity: ");
         scanf("%d", &items[i].quantity);
 
-        printf("Enter Price: ");
+        printf("Price: ");
         scanf("%f", &items[i].price);
     }
 
-    double total_value = 0.0;
-    int max_qty_idx = 0;
-    int max_price_idx = 0;
+    float total = 0;
+    int max_qty = 0;
+    int max_price = 0;
 
     for (int i = 0; i < n; i++) {
-        total_value += (double)items[i].quantity * (double)items[i].price;
+        total = total + (items[i].quantity * items[i].price);
 
-        if (items[i].quantity > items[max_qty_idx].quantity) {
-            max_qty_idx = i;
+        if (items[i].quantity > items[max_qty].quantity) {
+            max_qty = i;
         }
-        if (items[i].price > items[max_price_idx].price) {
-            max_price_idx = i;
+        if (items[i].price > items[max_price].price) {
+            max_price = i;
         }
     }
 
-    printf("\n==============================\n");
-    printf("Total Inventory Value: %.2f\n", total_value);
+    printf("\nTotal Value: %.2f\n", total);
 
-    printf("\nProduct with Highest Quantity:\n");
-    print_product(&items[max_qty_idx]);
+    printf("\nHighest Quantity:\n");
+    printf("%d %s %d %.2f\n", items[max_qty].id, items[max_qty].name,
+           items[max_qty].quantity, items[max_qty].price);
 
-    printf("\nProduct with Highest Price:\n");
-    print_product(&items[max_price_idx]);
+    printf("\nHighest Price:\n");
+    printf("%d %s %d %.2f\n", items[max_price].id, items[max_price].name,
+           items[max_price].quantity, items[max_price].price);
 
-    free(items);
     return 0;
 }
+
