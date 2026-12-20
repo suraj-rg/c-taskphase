@@ -12,7 +12,7 @@ int main() {
 
         if (strcmp(enteredPassword, correctPassword) == 0) {
             printf("Login successful\n");
-            
+            return 0;
         } else {
             attempts--;
             if (attempts > 0) {
